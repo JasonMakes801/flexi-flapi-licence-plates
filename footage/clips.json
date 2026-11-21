@@ -1,0 +1,53 @@
+{
+  "note": "Freely licensed stock. Pexels License and Mixkit Free License allow commercial use and editing without attribution, but not re-hosting as stock, so fetch.sh downloads from source.",
+  "clips": [
+    {
+      "id": "pexels-37508953",
+      "role": "plates",
+      "desc": "Silver BMW leaves a German car park, motorcyclist and people (hero)",
+      "url": "https://www.pexels.com/download/video/37508953/",
+      "page": "https://www.pexels.com/video/urban-parking-scene-with-cars-and-motorbike-37508953/",
+      "licence": "Pexels License"
+    },
+    {
+      "id": "pexels-34691446",
+      "role": "plates",
+      "desc": "BMW SUV at a Turkish kerb, cars behind (near and far plates)",
+      "url": "https://www.pexels.com/download/video/34691446/",
+      "page": "https://www.pexels.com/video/sleek-luxury-suv-on-city-street-34691446/",
+      "licence": "Pexels License"
+    },
+    {
+      "id": "pexels-30391326",
+      "role": "plates",
+      "desc": "Camera circles the rear of a Nissan Skyline (tracking test)",
+      "url": "https://www.pexels.com/download/video/30391326/",
+      "page": "https://www.pexels.com/video/sleek-black-nissan-skyline-with-license-plate-30391326/",
+      "licence": "Pexels License"
+    },
+    {
+      "id": "mixkit-4191",
+      "role": "plates",
+      "desc": "Classic blue truck in a sunny street, big yellow plate",
+      "url": "https://assets.mixkit.co/videos/4191/4191-720.mp4",
+      "page": "https://mixkit.co/free-stock-video/classic-car-parked-in-the-street-of-a-town-4191/",
+      "licence": "Mixkit Stock Video Free License"
+    },
+    {
+      "id": "mixkit-70",
+      "role": "none",
+      "desc": "Woman exits a parked sports car",
+      "url": "https://assets.mixkit.co/videos/70/70-720.mp4",
+      "page": "https://mixkit.co/free-stock-video/woman-exits-parked-sports-car-70/",
+      "licence": "Mixkit Stock Video Free License"
+    },
+    {
+      "id": "mixkit-40172",
+      "role": "none",
+      "desc": "Woman with a face mask parks and locks her car",
+      "url": "https://assets.mixkit.co/videos/40172/40172-720.mp4",
+      "page": "https://mixkit.co/free-stock-video/woman-with-a-face-mask-parking-a-car-40172/",
+      "licence": "Mixkit Stock Video Free License"
+    }
+  ]
+}

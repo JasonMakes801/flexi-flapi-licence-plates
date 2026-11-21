@@ -1,0 +1,29 @@
+{
+    "flexi_effects_definition_v1": {
+        "effects": [
+            {
+                "identifier": "com.fullstate.plate_redact",
+                "version": 5,
+                "label": "Plate Redact",
+                "short_label": "Plates",
+                "description": "Finds licence plates for the Plate Redact FLAPI script.",
+                "licence": "LICENCE.md",
+                "type": "filter",
+                "launch_command": "./bin/python3 plate_redact.py"
+            }
+        ],
+        "install": {
+            "all": {
+                "sources": {
+                    "flexi.py": "flexi.py",
+                    "plate_redact.py": "plate_redact.py",
+                    "LICENCE.md": "LICENCE.md",
+                    "weights/plates_frcnn_mnv3.pth": "weights/plates_frcnn_mnv3.pth",
+                    "weights/plate_corners_mnv3s.pth": "weights/plate_corners_mnv3s.pth"
+                }
+            },
+            "linux": { "flexi_platform": "pytorch-2.8" },
+            "macos": { "flexi_platform": "pytorch-2.1" }
+        }
+    }
+}

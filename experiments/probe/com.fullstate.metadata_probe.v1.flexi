@@ -1,0 +1,21 @@
+{
+    "flexi_effects_definition_v1": {
+        "effects": [
+            {
+                "identifier": "com.fullstate.metadata_probe",
+                "version": 1,
+                "label": "Metadata Probe",
+                "short_label": "Probe",
+                "description": "Diagnostic: records what Baselight sends with each frame.",
+                "licence": "LICENCE.md",
+                "type": "filter",
+                "launch_command": "./bin/python3 flexi_probe.py"
+            }
+        ],
+        "install": {
+            "all": { "sources": { "flexi.py": "flexi.py", "flexi_probe.py": "flexi_probe.py", "LICENCE.md": "LICENCE.md" } },
+            "linux": { "flexi_platform": "pytorch-2.8" },
+            "macos": { "flexi_platform": "pytorch-2.1" }
+        }
+    }
+}
