@@ -33,8 +33,11 @@ SHADER_DIR = "/vol/.support/shaders"
 OUT_DIR = os.path.expanduser("~/PlateRedact")
 LAYER_KEY = "PlateRedactShaderLayer"
 
-conn = flapi.Connection.get()
-app = conn.Application.get()
+# Inside Baselight this runs as an App Script and registers its menu item (bottom).
+# plate_redact_headless.py imports it as a library instead, with PLATE_REDACT_LIBRARY=1.
+AS_LIBRARY = os.environ.get("PLATE_REDACT_LIBRARY") == "1"
+conn = None if AS_LIBRARY else flapi.Connection.get()
+app = None if AS_LIBRARY else conn.Application.get()
 
 
 def log(*a):
@@ -475,6 +478,7 @@ def on_menu(sender, signal, args):
         app.message_dialog("Cover Licence Plates", "Error: %s" % e, ["OK"])
 
 
-menu_item = conn.MenuItem.create("Cover Licence Plates")
-menu_item.register(flapi.MENULOCATION_SHOT_VIEW)
-menu_item.connect("MenuItemSelected", on_menu)
+if not AS_LIBRARY:
+    menu_item = conn.MenuItem.create("Cover Licence Plates")
+    menu_item.register(flapi.MENULOCATION_SHOT_VIEW)
+    menu_item.connect("MenuItemSelected", on_menu)
