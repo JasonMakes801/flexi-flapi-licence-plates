@@ -10,3 +10,4 @@ Earlier approaches, kept for reference. None of this is used by the effect or th
 - `probe_frameanalysis.py`, `test_analyse.py`: first FrameAnalysis tests.
 
 They expect the helpers they import (`plate_quad`, `mosaic`) in this folder and the tutorial clips at `$MEDIA_DIR`.
+- `plate_redact_headless.py`: the menu script's scan, tracking and shaders against flapid (:1984), without the GUI. Not working: on z8 (7.0.4.26614) flapid lists no Flexi effects or platforms, so headless use probably needs a running Baselight (:1985). Not pursued.
