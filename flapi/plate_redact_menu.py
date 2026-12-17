@@ -101,17 +101,20 @@ def link(samples):
 
 
 def smooth(track):
-    """Centred median of 3 then mean of 3 over the samples, per coordinate."""
+    """Centred median of 3 then mean of 3 over the samples, per coordinate.
+    A sample with no evenly spaced neighbour on each side (the ends of a track
+    and of an occlusion) keeps its value: averaging it with one side only would
+    drag the cover off a moving plate."""
+    frames = [f for f, _ in track]
+    inside = [0 < i < len(frames) - 1 and frames[i] - frames[i - 1] == frames[i + 1] - frames[i]
+              for i in range(len(frames))]
+
     def run(vals, fn):
-        out = []
-        for i in range(len(vals)):
-            w = vals[max(0, i - 1):i + 2]
-            out.append(fn(w))
-        return out
-    med = lambda w: sorted(w)[len(w) // 2]
-    mean = lambda w: sum(w) / len(w)
+        return [fn(vals[i - 1:i + 2]) if inside[i] else vals[i] for i in range(len(vals))]
+    med = lambda w: sorted(w)[1]
+    mean = lambda w: sum(w) / 3
     cols = [run(run([b[k] for _, b in track], med), mean) for k in range(8)]
-    return [(f, [cols[k][i] for k in range(8)]) for i, (f, _) in enumerate(track)]
+    return [(f, [cols[k][i] for k in range(8)]) for i, f in enumerate(frames)]
 
 
 def merge(tracks, max_gap_frames):
@@ -170,7 +173,7 @@ SHADER_XML = """<ShaderNodePreset SupportsAdaptiveDegradation="0"
       </Uniform>
       <Uniform ResDependent="None" Max="1.0" Min="0.0" Default="0.15" Inc="0.01" Tooltip="Extra cover around the plate, as a fraction of its size" Row="1" Col="0" Page="0" DisplayName="Padding" Type="float" Name="padding">
       </Uniform>
-      <Uniform ResDependent="None" Max="20.0" Min="2.0" Default="6.0" Inc="0.5" Tooltip="Mosaic blocks across the plate's width, whatever its size" Row="2" Col="0" Page="0" DisplayName="Blocks Across" Type="float" Name="blocks">
+      <Uniform ResDependent="None" Max="20.0" Min="2.0" Default="12.0" Inc="0.5" Tooltip="Mosaic blocks across the plate's width, whatever its size" Row="2" Col="0" Page="0" DisplayName="Blocks Across" Type="float" Name="blocks">
       </Uniform>
       <Uniform ResDependent="None" Max="50.0" Min="0.0" Default="6.0" Inc="0.5" Tooltip="Soft edge width in pixels" Row="3" Col="0" Page="0" DisplayName="Feather" Type="float" Name="feather">
       </Uniform>
@@ -461,15 +464,16 @@ def on_menu(sender, signal, args):
             w.writerow(["shot", "plate first frame", "plate last frame"])
             w.writerows(report)
         progress.hide()
-        plates = sum(1 for r in report if r[1] != "")
-        msg = ("%d of %d shots had licence plates (%d plates) and now have a Plate Cover layer.\n"
-               "%s%s.\n"
-               "After editing a shot, run this again on it: detections are reused, so it takes seconds. "
-               "If the edit made a new shot (a cut), delete its old Plate Cover layer first.\n"
-               "Report: %s"
-               % (covered, len(shot_ids), plates,
-                  "Scanned %d new frames (every %d)" % (scanned, stride) if scanned else "Reused earlier detections",
-                  ", %d frames failed" % failed if failed else "", os.path.join(out_dir, "report.csv")))
+        none = len(shot_ids) - covered
+        msg = "Covered plates in %d of %d shots." % (covered, len(shot_ids))
+        if covered:
+            msg += "\n\nEach plate has a mark where it first appears. To check them, press Shift+X to jump from mark to mark."
+        if none:
+            msg += "\n\nNo plates found in the other %s." % ("shot" if none == 1 else "%d shots" % none)
+        if failed:
+            msg += "\n\n%d frames could not be analysed. Check those shots by eye." % failed
+        msg += "\n\nIf you trim or slip a shot, run this on it again."
+        log("%d frames analysed, report: %s" % (scanned, os.path.join(out_dir, "report.csv")))
         log(msg)
         app.message_dialog("Cover Licence Plates", msg, ["OK"])
     except Exception as e:
