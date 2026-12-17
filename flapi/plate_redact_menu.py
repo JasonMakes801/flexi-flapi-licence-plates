@@ -339,38 +339,38 @@ def scan(scene, shot_ids, options, stride, progress, cache_dir):
     total = sum(len(t) for t in todo.values())
     failed = done = 0
     if total:
-        analysis = conn.Scene.temporary_scene(options)
-        analysis.start_delta("Plate Redact setup")
-        blank = analysis.insert_blank(0.0, 0.0, 0.0, 24.0 * 3600.0, flapi.INSERT_END)
+        template = conn.Scene.temporary_scene(options)
+        template.start_delta("Plate Redact setup")
+        blank = template.insert_blank(0.0, 0.0, 0.0, 24.0 * 3600.0, flapi.INSERT_END)
         blank.insert_flexi_layer(EFFECT_ID, EFFECT_VERSION, {})
         stack_id = blank.get_id()
         blank.release()
-        analysis.end_delta()
+        template.end_delta()
         need = [sid for sid in shots if todo[sid]]
-        work = conn.Scene.temporary_scene(options)
-        work.start_delta("Plate Redact copy")
-        work.set_scene_container(scene.get_scene_container())
-        pasted = work.paste_shots_from_scene(scene, need)
-        work.paste_stack_to_shots(analysis, stack_id)
-        work.end_delta()
-        info = {si.ShotId: si for si in work.get_shot_ids()}
-        owner = {}                                     # work-scene frame -> (clip, source frame)
+        scratch = conn.Scene.temporary_scene(options)
+        scratch.start_delta("Plate Redact copy")
+        scratch.set_scene_container(scene.get_scene_container())
+        pasted = scratch.paste_shots_from_scene(scene, need)
+        scratch.paste_stack_to_shots(template, stack_id)
+        scratch.end_delta()
+        info = {si.ShotId: si for si in scratch.get_shot_ids()}
+        owner = {}                                     # scratch-scene frame -> (clip, source frame)
         for sid in need:
             clip, src0, n, grid = shots[sid]
             start = int(info[pasted["ShotMapping"][str(sid)]].StartFrame)
             for f in todo[sid]:
                 owner[start + f - src0] = (clip, f)
-        cursor = conn.Cursor.create(work)
-        fa = conn.FrameAnalysis.create()
+        cursor = conn.Cursor.create(scratch)
+        analysis = conn.FrameAnalysis.create()
         t0 = time.time()
         try:
-            fa.add_frames(cursor, sorted(owner))
+            analysis.add_frames(cursor, sorted(owner))
             while done < total:
                 if progress.is_cancelled():
-                    fa.cancel()
+                    analysis.cancel()
                     return None, lengths, failed, done
                 time.sleep(0.05)
-                for e in fa.get_completed_frames("plates", 1):
+                for e in analysis.get_completed_frames("plates", 1):
                     done += 1
                     clip, f = owner[int(e["frame"])]
                     if e["failed"] or not e["result"]:
@@ -380,7 +380,7 @@ def scan(scene, shot_ids, options, stride, progress, cache_dir):
                     caches[clip][f] = [quad(p) for p in e["result"]["plates"]]
                 progress.set_progress(done / total * 0.9, "Scanned %d of %d frames" % (done, total))
         finally:
-            cursor.release(); fa.release(); work.release(); analysis.release()
+            cursor.release(); analysis.release(); scratch.release(); template.release()
         log("scanned %d frames in %.1fs, %d failed" % (total, time.time() - t0, failed))
         for clip, frames in caches.items():
             with open(os.path.join(cache_dir, clip + ".json"), "w") as fh:
