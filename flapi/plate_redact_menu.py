@@ -398,7 +398,7 @@ def on_menu(sender, signal, args):
         return
     options, fps = scene_options(scene)
     stride = max(1, round(fps / SAMPLES_PER_SECOND))
-    tag = hashlib.sha1(scene.get_scene_container().encode()).hexdigest()[:6]
+    tag = hashlib.sha1(scene.get_scene_pathname().encode()).hexdigest()[:6]
     out_dir = os.path.join(OUT_DIR, tag)
     os.makedirs(out_dir, exist_ok=True)
     log("%d shots, %.3f fps, every %d frames, output %s" % (len(shot_ids), fps, stride, out_dir))
