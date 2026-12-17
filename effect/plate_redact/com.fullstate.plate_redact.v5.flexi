@@ -23,7 +23,7 @@
                 }
             },
             "linux": { "flexi_platform": "pytorch-2.8" },
-            "macos": { "flexi_platform": "pytorch-2.1" }
+            "macos": { "flexi_platform": "pytorch-2.8" }
         }
     }
 }

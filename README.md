@@ -1,6 +1,6 @@
 # Licence plate redaction with Flexi and FLAPI
 
-Sample project for a Baselight 7.0.4 tutorial: find licence plates across the
+Sample project for a Baselight and Daylight 7.0.4 tutorial: find licence plates across the
 selected shots and cover them with a mosaic the colourist can still adjust.
 
 - **Flexi** finds the plates. `effect/plate_redact` is a Flexi effect (detection
@@ -14,35 +14,97 @@ selected shots and cover them with a mosaic the colourist can still adjust.
 - **Baselight** renders the cover. The shader's controls (Offset, Padding, Blocks
   Across, Feather, Opacity, Hold Before / After, Overlay) are keyframeable.
 
-Status: work in progress, private until the tutorial is published.
+## Run it yourself
 
-## Needs
+Everything you need to do is here, in order.
 
-- Baselight 7.0.4 (macOS or Linux)
-- `ffmpeg`, to transcode the footage
+You need **Baselight or Daylight 7.0.4**, on a Mac with Apple silicon or on Linux, and
+**`ffmpeg`** to convert the sample footage. If you don't have the application, FilmLight's
+web store has 14-day Mac trials of
+[Baselight](https://www.filmlight.ltd.uk/store/fl_product/baselight-for-macos/) and
+[Daylight](https://www.filmlight.ltd.uk/store/fl_product/daylight/).
 
-## Running it (current, manual steps)
+### 1. Install FilmLight's Flexi effects
 
-1. **Footage.** `footage/fetch.sh` downloads the six clips from their sources
-   (Pexels, Mixkit: see `footage/clips.json`). Transcode them to 1080p ProRes 422
-   at 29.97 with timecode before adding them to a scene: the H.264 originals carry
-   no frame count, so Baselight can't place them.
-2. **Weights.** Download `plate-redact-weights-v1.zip` from this repo's Releases and
-   unzip it into `effect/plate_redact/weights/`.
-3. **Effect.** Copy `flexi.py` into `effect/plate_redact/` from any Flexi effect
-   installed with Baselight (it is FilmLight's file, so it isn't in this repo), then:
-   `fl-install-flexi-effect -f effect/plate_redact/com.fullstate.plate_redact.v5.flexi`
-   (on Linux, with `sudo` and `-t /vol/.support/flexi`).
-4. **Script.** Copy `flapi/plate_redact_menu.py` to Baselight's scripts folder
-   (`/Library/Application Support/FilmLight/scripts` on macOS) and reload scripts.
-5. In Baselight, add the clips, select the shots, and choose **Cover Licence Plates**.
-   After editing a shot, run it again on that shot: earlier detections are reused.
+These provide the Python and PyTorch environment our effect runs in. They don't come with
+the application. Download the 7.0.4 installer for your system (several GB) from
+[filmlight.ltd.uk/flexi](https://www.filmlight.ltd.uk/flexi/).
+
+- **macOS:** open the `.pkg`.
+- **Linux:** run the `.run` file as root, for example
+  `sudo sh filmlight-flexi-effect-v7.0.4.26631.run`.
+
+### 2. Get the code and the models
+
+```sh
+git clone https://github.com/JasonMakes801/flexi-flapi-plate-redact.git
+cd flexi-flapi-plate-redact
+curl -LO https://github.com/JasonMakes801/flexi-flapi-plate-redact/releases/download/v0.1/plate-redact-weights-v1.zip
+unzip plate-redact-weights-v1.zip -d effect/plate_redact/weights
+```
+
+Run the rest of the commands from this folder.
+
+### 3. Copy in FilmLight's `flexi.py`
+
+Every Flexi effect needs this helper library. It belongs to FilmLight, so it isn't in this
+repo, but step 1 installed a copy with each effect.
+
+```sh
+# macOS
+cp "/Library/Application Support/FilmLight/flexi/effects/uk.ltd.filmlight.sam.v2/flexi.py" effect/plate_redact/
+
+# Linux
+cp /usr/fl/flexi/effects/uk.ltd.filmlight.sam.v2/flexi.py effect/plate_redact/
+```
+
+### 4. Install the effect
+
+```sh
+# macOS (for Daylight, change Baselight to Daylight in the path)
+/Applications/Baselight/Current/Utilities/Tools/fl-install-flexi-effect -f effect/plate_redact/com.fullstate.plate_redact.v5.flexi
+
+# Linux
+sudo fl-install-flexi-effect -f effect/plate_redact/com.fullstate.plate_redact.v5.flexi
+```
+
+### 5. Install the script
+
+```sh
+# macOS
+cp flapi/plate_redact_menu.py "/Library/Application Support/FilmLight/scripts/"
+
+# Linux (if your site has /vol/.support/scripts, use that instead)
+sudo cp flapi/plate_redact_menu.py /usr/fl/scripts/
+```
+
+Then restart the application, so it finds the effect and the script.
+
+### 6. Get the footage
+
+```sh
+footage/fetch.sh        # downloads six free clips from Pexels and Mixkit
+footage/to_prores.sh    # converts them to ProRes
+```
+
+The `.mov` files this makes in `footage/` are the ones to use. You can also skip this step
+and use your own shots.
+
+### 7. Cover some plates
+
+1. Make a new scene at 1920 x 1080, 29.97 fps, and add the clips.
+2. In the Shots view, select them all.
+3. From the Shots view's menu, choose **Cover Licence Plates**.
+
+When it finishes, the shots with plates have a new **Plate Cover** layer, and its controls
+adjust the cover. Shots without plates are left alone. If you trim or slip a shot
+afterwards, select it and run the command again. Earlier detections are reused.
 
 ## Layout
 
 - `effect/`: the Flexi effect
 - `flapi/`: the App Script
-- `footage/`: clip list and download script
+- `footage/`: clip list, download and conversion scripts
 - `train/`: how the models were made (Open Images, SAM 2.1 teacher labels, distillation)
 - `experiments/`: approaches that didn't make it (see its README)
 
@@ -52,3 +114,8 @@ Footage: Pexels and Mixkit contributors, see `footage/clips.json`. Detector trai
 data: Open Images V7 "Vehicle registration plate" (annotations CC BY 4.0, images
 mostly CC BY 2.0). Models start from torchvision's COCO and ImageNet weights. Corner
 labels made with SAM 2.1 (Apache 2.0), via FilmLight's SAM Flexi effect.
+
+## Licence
+
+The code is under the [MIT License](LICENSE). It doesn't cover FilmLight's `flexi.py` or the
+footage, which have their own terms.
