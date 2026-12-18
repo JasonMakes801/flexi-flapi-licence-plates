@@ -1,12 +1,12 @@
-# Licence plate redaction with Flexi and FLAPI
+# Covering licence plates with Flexi and FLAPI
 
 Sample project for a Baselight and Daylight 7.0.4 tutorial: find licence plates across the
 selected shots and cover them with a mosaic the colourist can still adjust.
 
-- **Flexi** finds the plates. `effect/plate_redact` is a Flexi effect (detection
+- **Flexi** finds the plates. `effect/plate_finder` is a Flexi effect (detection
   only): a MobileNetV3 Faster R-CNN finds plates, a small corner model fits their
   four corners, and the results go out as frame metadata.
-- **FLAPI** does the rest. `flapi/plate_redact_menu.py` is an App Script that adds
+- **FLAPI** does the rest. `flapi/plate_cover_menu.py` is an App Script that adds
   **Cover Licence Plates** to the Shots view. It scans the selected shots with
   `FrameAnalysis` (about five frames a second), tracks and smooths each plate,
   and inserts a generated shader per shot with the track built in. Shots without
@@ -37,10 +37,10 @@ the application. Download the 7.0.4 installer for your system (several GB) from
 ### 2. Get the code and the models
 
 ```sh
-git clone https://github.com/JasonMakes801/flexi-flapi-plate-redact.git
-cd flexi-flapi-plate-redact
-curl -LO https://github.com/JasonMakes801/flexi-flapi-plate-redact/releases/download/v0.1/plate-redact-weights-v1.zip
-unzip plate-redact-weights-v1.zip -d effect/plate_redact/weights
+git clone https://github.com/JasonMakes801/flexi-flapi-licence-plates.git
+cd flexi-flapi-licence-plates
+curl -LO https://github.com/JasonMakes801/flexi-flapi-licence-plates/releases/download/v0.1/plate-redact-weights-v1.zip
+unzip plate-redact-weights-v1.zip -d effect/plate_finder/weights
 ```
 
 Run the rest of the commands from this folder.
@@ -52,30 +52,30 @@ repo, but step 1 installed a copy with each effect.
 
 ```sh
 # macOS
-cp "/Library/Application Support/FilmLight/flexi/effects/uk.ltd.filmlight.sam.v2/flexi.py" effect/plate_redact/
+cp "/Library/Application Support/FilmLight/flexi/effects/uk.ltd.filmlight.sam.v2/flexi.py" effect/plate_finder/
 
 # Linux
-cp /usr/fl/flexi/effects/uk.ltd.filmlight.sam.v2/flexi.py effect/plate_redact/
+cp /usr/fl/flexi/effects/uk.ltd.filmlight.sam.v2/flexi.py effect/plate_finder/
 ```
 
 ### 4. Install the effect
 
 ```sh
 # macOS (for Daylight, change Baselight to Daylight in the path)
-/Applications/Baselight/Current/Utilities/Tools/fl-install-flexi-effect -f effect/plate_redact/com.fullstate.plate_redact.v5.flexi
+/Applications/Baselight/Current/Utilities/Tools/fl-install-flexi-effect -f effect/plate_finder/com.fullstate.plate_finder.v1.flexi
 
 # Linux
-sudo fl-install-flexi-effect -f effect/plate_redact/com.fullstate.plate_redact.v5.flexi
+sudo fl-install-flexi-effect -f effect/plate_finder/com.fullstate.plate_finder.v1.flexi
 ```
 
 ### 5. Install the script
 
 ```sh
 # macOS
-cp flapi/plate_redact_menu.py "/Library/Application Support/FilmLight/scripts/"
+cp flapi/plate_cover_menu.py "/Library/Application Support/FilmLight/scripts/"
 
 # Linux (if your site has /vol/.support/scripts, use that instead)
-sudo cp flapi/plate_redact_menu.py /usr/fl/scripts/
+sudo cp flapi/plate_cover_menu.py /usr/fl/scripts/
 ```
 
 Then restart the application, so it finds the effect and the script.

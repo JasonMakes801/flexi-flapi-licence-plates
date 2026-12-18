@@ -1,12 +1,12 @@
-"""Plate Redact without the GUI: the same scan, tracking and shaders as the
+"""Cover Licence Plates without the GUI: the same scan, tracking and shaders as the
 menu script, run against flapid (headless, port 1984) or a running app (1985).
 
-It builds a temporary scene from the clips, runs the Plate Redact effect with
+It builds a temporary scene from the clips, runs the Plate Finder effect with
 FrameAnalysis on the same source-frame grid, and writes each clip's tracks and
 generated shader to the output folder, with timings. Good for batches and for
 benchmarking a machine.
 
-  PYTHONPATH=<flapi> python plate_redact_headless.py --out OUT clip.mov [clip.mov ...]
+  PYTHONPATH=<flapi> python plate_cover_headless.py --out OUT clip.mov [clip.mov ...]
 """
 import argparse
 import json
@@ -14,10 +14,10 @@ import os
 import sys
 import time
 
-os.environ["PLATE_REDACT_LIBRARY"] = "1"
+os.environ["PLATE_COVER_LIBRARY"] = "1"
 sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "flapi"))
 import flapi                      # noqa: E402
-import plate_redact_menu as pr    # noqa: E402
+import plate_cover_menu as pr    # noqa: E402
 
 
 class Progress:                    # stands in for the GUI's ProgressDialog
@@ -38,7 +38,7 @@ def main():
     a = ap.parse_args()
     os.makedirs(os.path.join(a.out, "detections"), exist_ok=True)
     pr.SHADER_DIR = a.out
-    pr.log = lambda *x: print("[plate-redact]", *x, flush=True)
+    pr.log = lambda *x: print("[plate-cover]", *x, flush=True)
 
     conn = flapi.Connection(a.host, a.port)
     conn.connect()
@@ -47,7 +47,7 @@ def main():
                                     frame_rate=a.fps, field_order=flapi.FIELDORDER_PROGRESSIVE)
     t0 = time.time()
     scene = conn.Scene.temporary_scene(options)
-    scene.start_delta("Plate Redact headless")
+    scene.start_delta("Cover Licence Plates headless")
     for path in a.clips:
         seq = conn.SequenceDescriptor.get_for_file(path)
         shot = scene.insert_sequence(seq, flapi.INSERT_END, None, None, None)

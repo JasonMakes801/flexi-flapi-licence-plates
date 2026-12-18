@@ -17,7 +17,7 @@ import os
 import sys
 
 XML = """<ShaderNodePreset SupportsAdaptiveDegradation="0"
-   Description="Covers the licence plates found by the Plate Redact FLAPI script ({name}). The track is built in. Offset moves the cover, Padding enlarges it, Overlay shows the tracked box."
+   Description="Covers the licence plates found by the Cover Licence Plates FLAPI script ({name}). The track is built in. Offset moves the cover, Padding enlarges it, Overlay shows the tracked box."
    Name="Plate Cover {name}">
    <Shader OutputBitDepth="Output" Index="1">
       <Uniform Index="0" NoInput="Error" Tooltip="" DisplayName="front" Mipmaps="False" GL_TEXTURE_MAG_FILTER="GL_NEAREST" GL_TEXTURE_MIN_FILTER="GL_NEAREST" Type="sampler2D" Name="front">

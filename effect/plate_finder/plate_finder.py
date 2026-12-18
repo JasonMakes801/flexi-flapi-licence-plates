@@ -1,4 +1,4 @@
-"""Plate Redact: finds licence plates and their four corners.
+"""Plate Finder: finds licence plates and their four corners.
 
 Pixels pass through untouched. The result goes out as the 'plates' metadata
 key, with the source file and frame it came from, which a FLAPI script reads
@@ -14,8 +14,8 @@ import sys
 
 import flexi
 
-EFFECT_ID = 'com.fullstate.plate_redact'
-EFFECT_VERSION = 5
+EFFECT_ID = 'com.fullstate.plate_finder'
+EFFECT_VERSION = 1
 HERE = os.path.dirname(os.path.abspath(__file__))
 DET_WEIGHTS = os.path.join(HERE, 'weights', 'plates_frcnn_mnv3.pth')
 CORNER_WEIGHTS = os.path.join(HERE, 'weights', 'plate_corners_mnv3s.pth')
@@ -115,7 +115,7 @@ def sample_quad(img, quad, out_w, out_h):
 
 # ---------------------------------------------------------------- effect
 
-class PlateRedact(flexi.Effect):
+class PlateFinder(flexi.Effect):
 
     def __init__(self):
         self.device = None
@@ -138,7 +138,7 @@ class PlateRedact(flexi.Effect):
                  'values': [{'value': 'sRGB_Display', 'label': ''}, {'value': 'Input', 'label': ''},
                             {'value': 'Auto', 'label': ''}]},
             ],
-            'help': ('Finds licence plates for the Plate Redact FLAPI script. The picture passes '
+            'help': ('Finds licence plates for the Cover Licence Plates FLAPI script. The picture passes '
                      'through unchanged: results go out as *plates* metadata.'),
         }
 
@@ -240,6 +240,6 @@ class PlateRedact(flexi.Effect):
 
 
 if __name__ == '__main__':
-    effect = PlateRedact()
+    effect = PlateFinder()
     effect.init([(EFFECT_ID, EFFECT_VERSION)])
     flexi.run()

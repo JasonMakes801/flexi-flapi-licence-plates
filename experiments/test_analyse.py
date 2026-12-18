@@ -1,4 +1,4 @@
-"""Smoke test: Plate Redact in analyse mode through FrameAnalysis, sparse frames."""
+"""Smoke test: Plate Finder in analyse mode through FrameAnalysis, sparse frames."""
 import json, sys, time
 import flapi
 clip, stride = sys.argv[1], int(sys.argv[2])
@@ -8,7 +8,7 @@ scene = conn.Scene.temporary_scene(flapi.NewSceneOptions(format="HD 1920x1080",
 scene.start_delta("setup")
 seq = conn.SequenceDescriptor.get_for_file(clip)
 shot = scene.insert_sequence(seq, flapi.INSERT_END, None, None, None)
-shot.insert_flexi_layer("com.fullstate.plate_redact", 1, {"mode": 0})
+shot.insert_flexi_layer("com.fullstate.plate_finder", 1, {"mode": 0})
 shot.release(); seq.release(); scene.end_delta()
 si = scene.get_shot_ids()[0]
 frames = list(range(si.StartFrame, si.EndFrame, stride))

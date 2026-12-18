@@ -2,21 +2,21 @@
     "flexi_effects_definition_v1": {
         "effects": [
             {
-                "identifier": "com.fullstate.plate_redact",
-                "version": 5,
-                "label": "Plate Redact",
+                "identifier": "com.fullstate.plate_finder",
+                "version": 1,
+                "label": "Plate Finder",
                 "short_label": "Plates",
-                "description": "Finds licence plates for the Plate Redact FLAPI script.",
+                "description": "Finds licence plates for the Cover Licence Plates FLAPI script.",
                 "licence": "LICENCE.md",
                 "type": "filter",
-                "launch_command": "./bin/python3 plate_redact.py"
+                "launch_command": "./bin/python3 plate_finder.py"
             }
         ],
         "install": {
             "all": {
                 "sources": {
                     "flexi.py": "flexi.py",
-                    "plate_redact.py": "plate_redact.py",
+                    "plate_finder.py": "plate_finder.py",
                     "LICENCE.md": "LICENCE.md",
                     "weights/plates_frcnn_mnv3.pth": "weights/plates_frcnn_mnv3.pth",
                     "weights/plate_corners_mnv3s.pth": "weights/plate_corners_mnv3s.pth"
