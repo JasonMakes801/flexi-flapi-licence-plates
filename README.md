@@ -24,6 +24,23 @@ web store has 14-day Mac trials of
 [Baselight](https://www.filmlight.ltd.uk/store/fl_product/baselight-for-macos/) and
 [Daylight](https://www.filmlight.ltd.uk/store/fl_product/daylight/).
 
+### Before you start: ffmpeg
+
+The footage scripts in step 6 use ffmpeg, which is free. To check whether you have it, run
+`ffmpeg -version`.
+
+macOS, with Homebrew (if you don't have Homebrew, get it from [brew.sh](https://brew.sh) first):
+
+```sh
+brew install ffmpeg
+```
+
+Linux (Rocky): ffmpeg comes from the [RPM Fusion](https://rpmfusion.org/Configuration) repository.
+
+```sh
+sudo dnf install ffmpeg
+```
+
 ### 1. Install FilmLight's Flexi effects
 
 These provide the Python and PyTorch environment our effect runs in. They don't come with
