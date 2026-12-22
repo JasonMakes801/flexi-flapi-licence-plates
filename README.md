@@ -132,7 +132,7 @@ footage/fetch.sh        # downloads six free clips from Pexels and Mixkit
 footage/to_prores.sh    # converts them to ProRes
 ```
 
-The `.mov` files this makes in `footage/` are the ones to use. You can also skip this step
+The ProRes files this makes in `footage/prores/` are the ones to add to your scene. You can also skip this step
 and use your own shots.
 
 ### 7. Cover some plates

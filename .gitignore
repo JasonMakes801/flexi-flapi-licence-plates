@@ -5,3 +5,4 @@ __pycache__/
 **/weights/
 .DS_Store
 footage/*.mov
+footage/prores/
