@@ -93,6 +93,10 @@ Linux:
 sudo fl-install-flexi-effect -f effect/plate_finder/com.fullstate.plate_finder.v1.flexi
 ```
 
+If you see "a target work dir must be specified", `Current` points to a build older than
+7.0.4. Install 7.0.4, or use its folder in place of `Current` (for example
+`/Applications/Baselight/7.0.4.26775/...`).
+
 ### 5. Install the script
 
 ```sh
