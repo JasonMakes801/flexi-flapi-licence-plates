@@ -12,5 +12,5 @@ for c in json.load(open("clips.json"))["clips"]:
     if os.path.exists(out):
         print("have ", out); continue
     print("fetch", out)
-    subprocess.run(["curl", "-sSL", "-A", "Mozilla/5.0", "-o", out, c["url"]], check=True)
+    subprocess.run(["curl", "-sSL", "--retry", "3", "--retry-all-errors", "-A", "Mozilla/5.0", "-o", out, c["url"]], check=True)
 PY
