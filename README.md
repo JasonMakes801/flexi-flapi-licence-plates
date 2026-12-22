@@ -35,6 +35,9 @@ macOS, with Homebrew (if you don't have Homebrew, get it from [brew.sh](https://
 brew install ffmpeg
 ```
 
+If you've just installed Homebrew, first run the commands it prints under "Next steps", or
+your Terminal won't find `brew`.
+
 Linux (Rocky): ffmpeg comes from the [RPM Fusion](https://rpmfusion.org/Configuration) repository.
 
 ```sh
@@ -47,7 +50,8 @@ These provide the Python and PyTorch environment our effect runs in. They don't 
 the application. Download the 7.0.4 installer for your system (several GB) from
 [filmlight.ltd.uk/flexi](https://www.filmlight.ltd.uk/flexi/).
 
-- **macOS:** open the `.pkg`.
+- **macOS:** download `filmlight-flexi-effect-v7.0.4.26631.pkg` (Apple silicon) or the
+  `_x86_64.pkg` (Intel), and open it.
 - **Linux:** run the `.run` file as root, for example
   `sudo sh filmlight-flexi-effect-v7.0.4.26631.run`.
 
@@ -60,7 +64,8 @@ curl -LO https://github.com/JasonMakes801/flexi-flapi-licence-plates/releases/do
 unzip plate-redact-weights-v1.zip -d effect/plate_finder/weights
 ```
 
-Run the rest of the commands from this folder.
+This makes a `flexi-flapi-licence-plates` folder inside the folder your Terminal is in,
+usually your home folder. Run the rest of the commands from this folder.
 
 ### 3. Copy in FilmLight's `flexi.py`
 
@@ -127,13 +132,18 @@ menu. The log there should say "Loading script: ... plate_cover_menu.py" with no
 
 ### 6. Get the footage
 
+Put the footage on your media drive, not in your home folder. On most Baselight and
+Daylight systems that's under `/vol/images`, but check where yours is. Set `MEDIA_DIR` to a
+folder there, then run the two scripts:
+
 ```sh
+export MEDIA_DIR=/vol/images/licence-plates   # change to a folder on your media drive
 footage/fetch.sh        # downloads six free clips from Pexels and Mixkit
 footage/to_prores.sh    # converts them to ProRes
 ```
 
-The ProRes files this makes in `footage/prores/` are the ones to add to your scene. You can also skip this step
-and use your own shots.
+The ProRes files this makes in `$MEDIA_DIR/prores/` are the ones to add to your scene. You
+can also skip this step and use your own shots.
 
 ### 7. Cover some plates
 
@@ -163,8 +173,9 @@ above it.
 
 5. From the **Views** menu, choose **FLUX Manage**. This is where you find media and add it to
    the scene.
-6. Click the house icon (top right of the browser) to go to your home folder. Then click
-   through the columns to `flexi-flapi-licence-plates`, then `footage`, then `prores`.
+6. Click through the folder columns to the `prores` folder inside your `MEDIA_DIR` from
+   step 6 (for example `/`, then `vol`, then `images`, then `licence-plates`, then
+   `prores`).
 7. Click one of the six clips, press **Cmd+A** to select them all, and click **Append**
    (bottom right).
 
