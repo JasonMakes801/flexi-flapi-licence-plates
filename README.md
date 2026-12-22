@@ -6,7 +6,7 @@ selected shots and cover them with a mosaic the colourist can still adjust.
 - **Flexi** finds the plates. `effect/plate_finder` is a Flexi effect (detection
   only): a MobileNetV3 Faster R-CNN finds plates, a small corner model fits their
   four corners, and the results go out as frame metadata.
-- **FLAPI** does the rest. `flapi/plate_cover_menu.py` is an App Script that adds
+- **FLAPI** does the rest. `flapi/plate_cover_menu.py` is an app script that adds
   **Cover Licence Plates** to the Shots view. It scans the selected shots with
   `FrameAnalysis` (about five frames a second), tracks and smooths each plate,
   and inserts a generated shader per shot with the track built in. Shots without
@@ -103,7 +103,7 @@ afterwards, select it and run the command again. Earlier detections are reused.
 ## Layout
 
 - `effect/`: the Flexi effect
-- `flapi/`: the App Script
+- `flapi/`: the app script
 - `footage/`: clip list, download and conversion scripts
 - `train/`: how the models were made (Open Images, SAM 2.1 teacher labels, distillation)
 - `experiments/`: approaches that didn't make it (see its README)
