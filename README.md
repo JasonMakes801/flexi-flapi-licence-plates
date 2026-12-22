@@ -93,21 +93,37 @@ Linux:
 sudo fl-install-flexi-effect -f effect/plate_finder/com.fullstate.plate_finder.v1.flexi
 ```
 
+Check that it installed (on Linux, `fl-flexi` is on the path):
+
+```sh
+/Applications/Baselight/Current/Utilities/Tools/fl-flexi check com.fullstate.plate_finder
+```
+
+It should end with "1 OK, 0 FAIL". If the application is already open, click **Reload
+effects** in its Choose Flexi Effect dialog, or restart it.
+
 If you see "a target work dir must be specified", `Current` points to a build older than
 7.0.4. Install 7.0.4, or use its folder in place of `Current` (for example
 `/Applications/Baselight/7.0.4.26775/...`).
 
 ### 5. Install the script
 
-```sh
-# macOS
-cp flapi/plate_cover_menu.py "/Library/Application Support/FilmLight/scripts/"
+macOS:
 
-# Linux (if your site has /vol/.support/scripts, use that instead)
+```sh
+mkdir -p ~/Library/Application\ Support/FilmLight/scripts
+cp flapi/plate_cover_menu.py ~/Library/Application\ Support/FilmLight/scripts/
+```
+
+Linux (if your site has /vol/.support/scripts, use that instead):
+
+```sh
+sudo mkdir -p /usr/fl/scripts
 sudo cp flapi/plate_cover_menu.py /usr/fl/scripts/
 ```
 
-Then restart the application, so it finds the effect and the script.
+If the application is open, open Views > Scripts and choose **Reload Scripts** from the gear
+menu. The log there should say "Loading script: ... plate_cover_menu.py" with no error after it.
 
 ### 6. Get the footage
 
