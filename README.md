@@ -67,21 +67,29 @@ Run the rest of the commands from this folder.
 Every Flexi effect needs this helper library. It belongs to FilmLight, so it isn't in this
 repo, but step 1 installed a copy with each effect.
 
-```sh
-# macOS
-cp "/Library/Application Support/FilmLight/flexi/effects/uk.ltd.filmlight.sam.v2/flexi.py" effect/plate_finder/
+macOS:
 
-# Linux
+```sh
+cp "/Library/Application Support/FilmLight/flexi/effects/uk.ltd.filmlight.sam.v2/flexi.py" effect/plate_finder/
+```
+
+Linux:
+
+```sh
 cp /usr/fl/flexi/effects/uk.ltd.filmlight.sam.v2/flexi.py effect/plate_finder/
 ```
 
 ### 4. Install the effect
 
-```sh
-# macOS (for Daylight, change Baselight to Daylight in the path)
-/Applications/Baselight/Current/Utilities/Tools/fl-install-flexi-effect -f effect/plate_finder/com.fullstate.plate_finder.v1.flexi
+macOS (for Daylight, change Baselight to Daylight in the path):
 
-# Linux
+```sh
+/Applications/Baselight/Current/Utilities/Tools/fl-install-flexi-effect -f effect/plate_finder/com.fullstate.plate_finder.v1.flexi
+```
+
+Linux:
+
+```sh
 sudo fl-install-flexi-effect -f effect/plate_finder/com.fullstate.plate_finder.v1.flexi
 ```
 
