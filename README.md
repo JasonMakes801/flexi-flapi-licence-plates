@@ -137,13 +137,71 @@ and use your own shots.
 
 ### 7. Cover some plates
 
-1. Make a new scene at 1920 x 1080, 29.97 fps, and add the clips.
-2. In the Shots view, select them all.
-3. From the Shots view's menu, choose **Cover Licence Plates**.
+If you're new to Baselight or Daylight, these are the clicks. Each picture shows the step
+above it.
 
-When it finishes, the shots with plates have a new **Plate Cover** layer, and its controls
-adjust the cover. Shots without plates are left alone. If you trim or slip a shot
-afterwards, select it and run the command again. Earlier detections are reused.
+**Make a job and a scene.** Job Manager opens when the application starts.
+
+1. In the **Host** column, click **localhost**.
+2. In the **Job** column, open the cog menu and choose **New Job**. Type a name, such as
+   `licence_plates`, and click **Ok**.
+
+   <img src="docs/images/step7-new-job.png" width="380" alt="The New Job dialog">
+
+3. Click **New Scene** at the bottom of Job Manager. Type a scene name, then set
+   **Working Format** to **HD 1920x1080** and **Working Frame Rate** to **29.97p** (not
+   29.97i or 29.97i L). Leave **Working Colour Space** as it is, and click **Ok**.
+
+   <img src="docs/images/step7-frame-rate.png" width="478" alt="The Working Frame Rate menu, with 29.97p">
+   <img src="docs/images/step7-new-scene.png" width="478" alt="The New Scene dialog, filled in">
+
+4. If you're asked to choose a format for the job's gallery, keep HD 1920x1080 and click
+   **Ok**. The new scene opens behind Job Manager. Close Job Manager with the close button at its
+   top left.
+
+**Add the clips.**
+
+5. From the **Views** menu, choose **FLUX Manage**. This is where you find media and add it to
+   the scene.
+6. Click the house icon (top right of the browser) to go to your home folder. Then click
+   through the columns to `flexi-flapi-licence-plates`, then `footage`, then `prores`.
+7. Click one of the six clips, press **Cmd+A** to select them all, and click **Append**
+   (bottom right).
+
+   <img src="docs/images/step7-flux-manage.png" alt="FLUX Manage with the six ProRes clips selected">
+
+8. If you're asked **Change Container?**, click **Change Container**. Then close FLUX Manage
+   by choosing **Views > FLUX Manage** again.
+
+   <img src="docs/images/step7-change-container.png" width="559" alt="The Change Container dialog">
+
+**Set the viewer for your screen.**
+
+9. In the **Cursors** panel (bottom left), set **Viewing Colour Space** to **sRGB Display:
+   2.2 Gamma / Rec.709**.
+
+   <img src="docs/images/step7-viewing-colour-space.png" width="365" alt="Viewing Colour Space set to sRGB">
+
+**Cover the plates.**
+
+10. From the **Views** menu, choose **Shots**.
+11. From the **Select** menu, choose **Select All Shots**.
+12. In the Shots view, open the cog menu and choose **Cover Licence Plates**. It takes a
+    couple of minutes on a MacBook Air.
+
+    <img src="docs/images/step7-cover-menu.png" alt="The Shots view's menu, with Cover Licence Plates">
+
+13. When it finishes, it tells you which shots it covered.
+
+    <img src="docs/images/step7-result.png" width="792" alt="Covered plates in 4 of 6 shots">
+
+The shots with plates now have a **Plate Cover** layer, and its controls adjust the cover.
+Shots without plates are left alone. If you trim or slip a shot afterwards, select it and
+run the command again. Earlier detections are reused.
+
+To see the whole workflow before you start, watch the
+[demo video](https://blog.filmlight.ltd.uk/media/hiding-licence-plates/figures/plate-redact-demo.mp4)
+from the companion [blog post](https://blog.filmlight.ltd.uk/developers/hiding-licence-plates/).
 
 ## Layout
 
